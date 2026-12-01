@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071b26" />
+    <meta name="description" content="A local demo dashboard for the IoT Flood Monitoring and Early-Warning System." />
+    <title>FloodWatch — Monitoring Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#overview" aria-label="FloodWatch home">
+          <span class="brand-mark" aria-hidden="true">≈</span>
+          <span>Flood<span class="brand-light">Watch</span></span>
+        </a>
+        <div class="site-picker">
+          <span class="eyebrow">MONITORING SITE</span>
+          <strong>Riverside Station</strong>
+          <span class="site-location"><span class="location-dot"></span> Demo environment</span>
+        </div>
+        <nav class="nav-links">
+          <a class="nav-link active" href="#overview"><span aria-hidden="true">▦</span> Overview</a>
+          <a class="nav-link" href="#readings"><span aria-hidden="true">⌁</span> Sensor readings</a>
+          <a class="nav-link" href="#activity"><span aria-hidden="true">◷</span> Activity log</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="connection-card">
+            <span class="connection-icon" aria-hidden="true">⌁</span>
+            <div><strong>Local dashboard</strong><small>Waiting for device data</small></div>
+            <span class="status-dot muted" aria-label="Not connected"></span>
+          </div>
+          <p class="sidebar-note">FloodWatch demo · Sensor data is simulated</p>
+        </div>
+      </aside>
+
+      <main id="overview" class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">Monitoring <span>/</span> <strong>Overview</strong></div>
+          <div class="topbar-meta"><span class="live-indicator"><i></i> DEMO MODE</span><span id="clock" class="clock">--:--:--</span></div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">FLOOD EARLY-WARNING SYSTEM</p>
+            <h1>Monitoring overview</h1>
+            <p class="subtitle">Keep an eye on water levels and sensor health at your site.</p>
+          </div>
+          <button id="simulate-button" class="button button-primary" type="button"><span aria-hidden="true">↻</span> Simulate reading</button>
+        </section>
+
+        <section class="demo-notice" aria-label="Demo mode notice">
+          <span class="notice-icon" aria-hidden="true">ⓘ</span>
+          <p><strong>Demo data.</strong> This dashboard currently uses simulated readings; it is not connected to an Arduino or a live sensor. Do not use it for real-world flood safety decisions.</p>
+        </section>
+
+        <section class="status-banner" id="status-banner" data-level="normal" aria-live="polite">
+          <div class="status-symbol" id="status-symbol" aria-hidden="true">✓</div>
+          <div class="status-copy"><span class="eyebrow">CURRENT SITE STATUS</span><h2 id="status-title">Conditions normal</h2><p id="status-description">No warning thresholds have been reached.</p></div>
+          <span class="status-pill" id="status-pill">NORMAL</span>
+        </section>
+
+        <section class="metric-grid" aria-label="Current sensor metrics">
+          <article class="metric-card">
+            <div class="metric-top"><span>Water surface distance</span><span class="metric-icon blue" aria-hidden="true">↕</span></div>
+            <div class="metric-value"><strong id="distance-value">—</strong><span>cm</span></div>
+            <p class="metric-caption">Ultrasonic sensor · HC-SR04</p>
+            <div class="metric-track"><span id="distance-track"></span></div>
+            <div class="track-labels"><span>Water rising</span><span>0 cm</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Float switch</span><span class="metric-icon aqua" aria-hidden="true">◉</span></div>
+            <div class="metric-value"><strong id="float-value">—</strong></div>
+            <p class="metric-caption">Secondary overflow confirmation</p>
+            <div class="sensor-status"><span id="float-indicator" class="status-dot muted"></span><span id="float-caption">Waiting for reading</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Alert system</span><span class="metric-icon amber" aria-hidden="true">♬</span></div>
+            <div class="metric-value"><strong id="alarm-value">Standby</strong></div>
+            <p class="metric-caption">Local buzzer · 3-stage alert</p>
+            <div class="sensor-status"><span class="status-dot good"></span><span>Dashboard demo only</span></div>
+          </article>
+        </section>
+
+        <section id="readings" class="content-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h2>Water level trend</h2><p>Distance to water surface · last 12 demo readings</p></div><span class="unit-tag">cm</span></div>
+            <div class="chart-wrap"><div class="chart-y-labels" aria-hidden="true"><span>400</span><span>300</span><span>200</span><span>100</span><span>0</span></div><div class="chart-area"><div class="chart-gridlines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><svg id="trend-chart" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="Trend chart of simulated distance readings"></svg><div class="chart-x-labels" id="chart-labels" aria-hidden="true"></div></div></div>
+            <div class="chart-legend"><span><i></i> Distance to water surface</span><span class="threshold-key"><i></i> Warning threshold · 100 cm</span></div>
+          </article>
+          <article class="panel threshold-panel">
+            <div class="panel-heading"><div><h2>Alert thresholds</h2><p>Example values · configurable in firmware</p></div><span class="threshold-icon" aria-hidden="true">⌖</span></div>
+            <div class="threshold-row"><span class="threshold-dot normal"></span><div><strong>Normal</strong><small>Distance above 100 cm</small></div><strong class="threshold-value">&gt; 100 cm</strong></div>
+            <div class="threshold-row"><span class="threshold-dot warning"></span><div><strong>Warning</strong><small>Water level approaching</small></div><strong class="threshold-value">≤ 100 cm</strong></div>
+            <div class="threshold-row"><span class="threshold-dot critical"></span><div><strong>Critical</strong><small>Float switch or very high water</small></div><strong class="threshold-value">≤ 40 cm</strong></div>
+            <p class="threshold-footnote">Thresholds shown are demo defaults only. Set site-specific values in the device firmware before deployment.</p>
+          </article>
+        </section>
+
+        <section id="activity" class="panel activity-panel">
+          <div class="panel-heading"><div><h2>Recent activity</h2><p>Latest simulated sensor events</p></div><button id="clear-log" class="text-button" type="button">Clear log</button></div>
+          <div class="table-scroll"><table><thead><tr><th>TIME</th><th>EVENT</th><th>DETAILS</th><th>STATUS</th></tr></thead><tbody id="activity-body"><tr class="empty-row"><td colspan="4">No readings yet. Choose “Simulate reading” to start the demo.</td></tr></tbody></table></div>
+        </section>
+        <footer class="page-footer"><span>FloodWatch · IoT Flood Monitoring and Early-Warning System</span><span>Prototype dashboard · Not for emergency use</span></footer>
+      </main>
+    </div>
+  </body>
+</html>
